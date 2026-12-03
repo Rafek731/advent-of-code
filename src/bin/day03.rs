@@ -42,7 +42,25 @@ impl Solution for Day03 {
     }
 
     fn part2(input: &Self::Input) -> Self::Answer2 {
-        todo!();
+        let mut count: i64 = 0;
+        let height = input.len();
+        let width = input[0].len();
+
+        for i in 0..height-1 {
+            for j in 0..width-1 {
+                // search for rotation of size n
+                for n in 2..=std::cmp::min(width-j,height-i) {
+                    // k-th rotation (there are n-1 rotations of size n)
+                    for k in 0..n-1 {
+                        if input[i][j+k] && input[i+k][n+j-1] && input[n-1-k+i][j] && input[n-1+i][n-1-k+j] {
+                            count +=1;
+                        }
+                    }
+                }
+            }
+        }
+
+        count
     }
 }
 
@@ -85,9 +103,31 @@ mod tests {
     }
 
     #[test]
-    fn example_part2() {
-        let input = Day03::parse("");
-        assert_eq!(Day03::part2(&input), 0)
+    fn example_part2_1() {
+        for grid in ROTATIONS1 {
+            let input = Day03::parse(grid);
+            assert_eq!(Day03::part2(&input), 1)
+        }
+    }
+
+    #[test]
+    fn example_part2_2() {
+        for grid in ROTATIONS6 {
+            let input = Day03::parse(grid);
+            assert_eq!(Day03::part2(&input), 6)
+        }
+    }
+    
+    #[test]
+    fn example_part2_3() {
+        let input = Day03::parse(ROTATION5);
+        assert_eq!(Day03::part2(&input), 5)
+    }
+
+    #[test]
+    fn example_part2_4() {
+        let input = Day03::parse(ROTATION196);
+        assert_eq!(Day03::part2(&input), 196)
     }
         const GRIDS1: [&str; 4] = [
 "\
@@ -163,6 +203,73 @@ mod tests {
 #####
 #####
 #####";
+    const ROTATIONS1: [&str; 4] = [
+"\
+#...#
+.....
+.....
+.....
+#...#",
+
+"\
+.#...
+....#
+.....
+#....
+...#.",
+
+"\
+..#..
+.....
+#...#
+.....
+..#..",
+
+"\
+....#..
+.......
+#......
+.......
+......#
+.......
+..#...."
+    ];
+
+    const ROTATIONS6: [&str; 2] = [
+"\
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#",
+
+"\
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#.."
+    ];
+
+    const ROTATION5: &str = "\
+#.###
+.##.#
+##.##
+.#.#.
+.##.#";
+     
+    const ROTATION196: &str = "\
+#######
+#######
+#######
+#######
+#######
+#######
+#######";
 
 }
 
